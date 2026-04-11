@@ -53,7 +53,7 @@
         .spin-ring { animation: spin-ring 20s linear infinite; }
 
         .nav-dot.active {
-            background-color: #fce4ec; /* pastelPink */
+            background-color: #fce4ec;
             transform: scale(1.3);
             border-color: #f06292;
         }
@@ -84,7 +84,7 @@
                 <a href="#inicio" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Perfil</a>
                 <a href="#galeria" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Galería</a>
                 <a href="#musica" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Música</a>
-                <a href="#Me Encontra aqui" class="bg-blue-400 hover:bg-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-md transition-all transform hover:-translate-y-0.5">Me Encontre aqui</a>
+                <a href="https://xat.com/trade" target="_blank" class="bg-blue-400 hover:bg-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-md transition-all transform hover:-translate-y-0.5">Me Encontre aqui</a>
             </nav>
             <button class="md:hidden text-gray-800 p-2" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
         </div>
@@ -93,7 +93,7 @@
                 <a href="#inicio" class="text-gray-600 font-semibold mobile-link">Perfil</a>
                 <a href="#galeria" class="text-gray-600 font-semibold mobile-link">Galería</a>
                 <a href="#musica" class="text-gray-600 font-semibold mobile-link">Música</a>
-                <a href="#Me Encontra aqui" class="bg-pink-400 text-white px-6 py-2 rounded-full font-bold shadow-md inline-block mobile-link">Me Encontre aqui</a>
+                <a href="https://xat.com/trade" target="_blank" class="bg-pink-400 text-white px-6 py-2 rounded-full font-bold shadow-md inline-block mobile-link">Me Encontre aqui</a>
             </div>
         </div>
     </header>
@@ -168,6 +168,10 @@
                                             <button id="btn-play-pause" class="w-14 h-14 flex items-center justify-center rounded-full bg-white text-gray-900 transition-all shadow-lg hover:scale-105 border border-white/50"><i data-lucide="play" class="w-6 h-6 fill-current ml-1"></i></button>
                                             <button id="btn-next" class="w-10 h-10 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 text-white transition-all border border-white/30 hover:scale-105"><i data-lucide="skip-forward" class="w-5 h-5 fill-current"></i></button>
                                         </div>
+                                        <div class="flex flex-col items-center gap-0.5">
+                                            <span class="text-[10px] text-white/80 font-bold uppercase tracking-tighter">Vol</span>
+                                            <button id="btn-volume-toggle" class="px-3 py-1 bg-white/20 hover:bg-white/30 border border-white/40 rounded-lg text-white text-[11px] font-bold transition-all min-w-[45px]">100%</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -198,7 +202,6 @@
     </footer>
 
     <script>
-        // Segurança e Proteção
         document.addEventListener('contextmenu', e => e.preventDefault());
         document.addEventListener('keydown', e => {
             if(e.keyCode === 123 || 
@@ -208,7 +211,6 @@
 
         lucide.createIcons();
 
-        // Menu Mobile
         const btnMenu = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
         btnMenu.addEventListener('click', () => menu.classList.toggle('hidden'));
@@ -216,7 +218,6 @@
             link.addEventListener('click', () => menu.classList.add('hidden'));
         });
 
-        // Navbar Efeito Scroll
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('navbar');
             if (window.scrollY > 20) {
@@ -226,7 +227,6 @@
             }
         });
 
-        // Galeria Lógica
         const galleryScene = document.getElementById('gallery-scene');
         const imageUrls = [
             "https://xatimg.com/image/XQdO61FiNPoO.jpg", "https://xatimg.com/image/bRoyoPeSmeqo.jpg",
@@ -271,7 +271,6 @@
         }, { threshold: 0.3 });
         galleryObserver.observe(document.getElementById('galeria'));
 
-        // Música Lógica
         const playlist = [
             { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
             { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
@@ -282,6 +281,9 @@
 
         let currentSongIndex = 0;
         let isPlaying = false;
+        let currentVolIndex = 2; // Inicia em 100%
+        const volLevels = [0, 0.5, 1];
+        const volLabels = ["0%", "50%", "100%"];
         const audio = new Audio();
         
         const songListContainer = document.getElementById('song-list');
@@ -308,6 +310,7 @@
             document.getElementById('now-playing-title').textContent = song.name;
             document.getElementById('vinyl-spin').style.animationPlayState = isPlaying ? 'running' : 'paused';
             document.getElementById('btn-play-pause').innerHTML = isPlaying ? '<i data-lucide="pause"></i>' : '<i data-lucide="play" class="ml-1"></i>';
+            document.getElementById('btn-volume-toggle').textContent = volLabels[currentVolIndex];
             lucide.createIcons();
         }
 
@@ -320,27 +323,24 @@
                    currentSongIndex = index;
                    audio.src = playlist[index].url;
                 }
-                audio.play().catch(e => console.log("Autoplay bloqueado pelo navegador"));
+                audio.play().catch(e => console.log("Autoplay bloqueado"));
                 isPlaying = true;
             }
             updateUI();
         }
 
-        // Tocar próxima automaticamente quando acabar
-        audio.onended = () => {
-            playSong((currentSongIndex + 1) % playlist.length);
+        // Lógica de Volume Rigorosa
+        document.getElementById('btn-volume-toggle').onclick = () => {
+            currentVolIndex = (currentVolIndex + 1) % volLevels.length;
+            audio.volume = volLevels[currentVolIndex];
+            updateUI();
         };
 
-        function handleVerPerfil() {
-            if(!isPlaying) playSong(currentSongIndex);
-            scrollToNextSection();
-        }
-
+        audio.onended = () => playSong((currentSongIndex + 1) % playlist.length);
         document.getElementById('btn-play-pause').onclick = () => playSong(currentSongIndex);
         document.getElementById('btn-next').onclick = () => playSong((currentSongIndex + 1) % playlist.length);
         document.getElementById('btn-prev').onclick = () => playSong((currentSongIndex - 1 + playlist.length) % playlist.length);
 
-        // Status Online
         async function updateStatus() {
             try {
                 const res = await fetch('https://illuxat.com/api/online/Gabr');
@@ -348,13 +348,11 @@
                 const dot = document.getElementById('status-dot');
                 const isOnline = json.data?.status?.toLowerCase() === 'online';
                 dot.className = `absolute bottom-4 right-4 md:bottom-6 md:right-6 w-6 h-6 md:w-8 md:h-8 rounded-full border-4 border-white shadow-md z-20 transition-colors duration-500 ${isOnline ? 'bg-green-500' : 'bg-red-500'}`;
-                dot.title = isOnline ? 'En línea' : 'Desconectada';
             } catch (e) { console.error("Status error"); }
         }
         updateStatus();
         setInterval(updateStatus, 60000);
 
-        // Scroll Sections
         const sectionIds = ['intro', 'inicio', 'galeria', 'musica', 'Me Encontra aqui'];
         window.scrollToNextSection = () => {
             const current = sectionIds.findIndex(id => window.location.hash.includes(id)) || 0;
@@ -362,6 +360,11 @@
                 document.getElementById(sectionIds[current + 1]).scrollIntoView({ behavior: 'smooth' });
             }
         };
+
+        function handleVerPerfil() {
+            if(!isPlaying) playSong(currentSongIndex);
+            scrollToNextSection();
+        }
 
         updateUI();
     </script>
