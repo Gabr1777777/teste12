@@ -240,25 +240,22 @@
             setTimeout(() => alertBox.classList.remove('show'), 2000);
         }
 
-        // Bloqueio de Botão Direito
         document.addEventListener('contextmenu', e => {
             e.preventDefault();
             showAlert();
         });
 
-        // Bloqueio de Atalhos (Ctrl+U, Seleção, etc)
         document.addEventListener('keydown', e => {
             if (
-                e.keyCode === 123 || // F12
-                (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || // Ctrl+Shift+I/J/C
-                (e.ctrlKey && [85, 83, 80, 67, 86, 88, 65].includes(e.keyCode)) // Ctrl+U/S/P/C/V/X/A
+                e.keyCode === 123 || 
+                (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || 
+                (e.ctrlKey && [85, 83, 80, 67, 86, 88, 65].includes(e.keyCode))
             ) {
                 e.preventDefault();
                 showAlert();
             }
         });
 
-        // Bloqueio de Arrastar Imagens
         document.addEventListener('dragstart', e => {
             if (e.target.nodeName === 'IMG') {
                 e.preventDefault();
@@ -266,12 +263,30 @@
             }
         });
 
-        // Trava de links (Status bar)
         document.querySelectorAll('a').forEach(link => {
             link.addEventListener('mouseover', () => window.status = " ");
             link.addEventListener('mouseout', () => window.status = " ");
         });
 
+        // --- SISTEMA DE ROLAGEM DOS CÍRCULOS (RIGOROSO) ---
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.nav-dot').forEach(dot => {
+                        dot.classList.remove('active');
+                    });
+                    const targetId = entry.target.getAttribute('id');
+                    const activeDot = document.querySelector(`.nav-dot[data-target="${targetId}"]`);
+                    if (activeDot) activeDot.classList.add('active');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.section-observe').forEach(section => {
+            scrollObserver.observe(section);
+        });
+
+        // --- INICIALIZAÇÕES ---
         lucide.createIcons();
 
         const btnMenu = document.getElementById('mobile-menu-btn');
@@ -290,6 +305,7 @@
             }
         });
 
+        // --- GALERIA ---
         const galleryScene = document.getElementById('gallery-scene');
         const imageUrls = [
             "https://xatimg.com/image/XQdO61FiNPoO.jpg", "https://xatimg.com/image/bRoyoPeSmeqo.jpg",
@@ -316,7 +332,6 @@
                 img.style.transform = `translate3d(${x}px, ${y}px, 0px) scale(0.8)`;
                 img.style.opacity = '1';
             });
-
             setTimeout(() => {
                 galleryScene.style.transition = 'transform 1.5s ease-in-out';
                 imageElements.forEach((img, i) => {
@@ -335,6 +350,7 @@
         }, { threshold: 0.3 });
         galleryObserver.observe(document.getElementById('galeria'));
 
+        // --- PLAYLIST ---
         const playlist = [
             { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
             { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
@@ -426,7 +442,6 @@
 
         function handleVerPerfil() {
             if(!isPlaying) playSong(currentSongIndex);
-            // Comando rigoroso para rolar até a seção do perfil
             document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
         }
 
