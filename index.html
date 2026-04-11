@@ -66,7 +66,7 @@
         <a href="#inicio" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="inicio" aria-label="Ir a Inicio"></a>
         <a href="#galeria" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="galeria" aria-label="Ir a Galería"></a>
         <a href="#musica" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="musica" aria-label="Ir a Música"></a>
-        <a href="#Me Encontra aqui" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="Me Encontra aqui" aria-label="Ir a Me encontre Aqui"></a>
+        <a href="#Me Encontra aqui" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="Me Encontra aqui" aria-label="Ir a Me Encontre aqui"></a>
     </nav>
 
     <div class="fixed inset-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
@@ -84,7 +84,7 @@
                 <a href="#inicio" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Perfil</a>
                 <a href="#galeria" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Galería</a>
                 <a href="#musica" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Música</a>
-                <a href="#Me Encontra aqui" class="bg-blue-400 hover:bg-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-md transition-all transform hover:-translate-y-0.5">Encuéntrame</a>
+                <a href="#Me Encontra aqui" class="bg-blue-400 hover:bg-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-md transition-all transform hover:-translate-y-0.5">Me Encontre aqui</a>
             </nav>
             <button class="md:hidden text-gray-800 p-2" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
         </div>
@@ -93,7 +93,7 @@
                 <a href="#inicio" class="text-gray-600 font-semibold mobile-link">Perfil</a>
                 <a href="#galeria" class="text-gray-600 font-semibold mobile-link">Galería</a>
                 <a href="#musica" class="text-gray-600 font-semibold mobile-link">Música</a>
-                <a href="#Me Encontra aqui" class="bg-pink-400 text-white px-6 py-2 rounded-full font-bold shadow-md inline-block mobile-link">Encuéntrame</a>
+                <a href="#Me Encontra aqui" class="bg-pink-400 text-white px-6 py-2 rounded-full font-bold shadow-md inline-block mobile-link">Me Encontre aqui</a>
             </div>
         </div>
     </header>
@@ -104,13 +104,13 @@
             <div class="absolute inset-0 bg-black/20 z-0"></div>
             <div class="relative z-10 flex flex-col items-center mt-16 animate-fade-in">
                 <h1 class="text-6xl md:text-8xl font-serif font-bold text-white tracking-wide shadow-sm mb-10 drop-shadow-lg">Name<span class="text-pink-300">.</span></h1>
-                <button onclick="scrollToNextSection()" class="group relative px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/50 text-white rounded-full font-bold text-lg shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center gap-3 overflow-hidden outline-none">
+                <button onclick="handleVerPerfil()" class="group relative px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/50 text-white rounded-full font-bold text-lg shadow-lg transition-all duration-300 transform hover:scale-105 flex items-center gap-3 overflow-hidden outline-none">
                     <i data-lucide="user" class="w-6 h-6 relative z-10"></i>
                     <span class="relative z-10 tracking-wider uppercase text-sm">Ver Perfil</span>
                 </button>
             </div>
             <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-30 animate-bounce">
-                <button onclick="scrollToNextSection()" class="text-white hover:text-pink-300 transition-colors p-3 bg-white/10 backdrop-blur-sm rounded-full border border-white/30"><i data-lucide="chevron-down" class="w-8 h-8"></i></button>
+                <button onclick="handleVerPerfil()" class="text-white hover:text-pink-300 transition-colors p-3 bg-white/10 backdrop-blur-sm rounded-full border border-white/30"><i data-lucide="chevron-down" class="w-8 h-8"></i></button>
             </div>
         </section>
 
@@ -137,7 +137,7 @@
             <div class="gallery-viewport transform-style-3d flex items-center justify-center max-w-7xl mx-auto w-full relative h-full">
                 <div id="gallery-text" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-[1500ms] z-10 w-full text-center px-6"></div>
                 <div id="gallery-scene" class="absolute inset-0 transform-style-3d">
-                    </div>
+                </div>
             </div>
             <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-30 animate-bounce">
                 <button onclick="scrollToNextSection()" class="text-blue-900 hover:text-pink-400 transition-colors p-3 bg-white/50 backdrop-blur-sm rounded-full border border-blue-100/30"><i data-lucide="chevron-down" class="w-8 h-8"></i></button>
@@ -153,7 +153,7 @@
                             <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">A PlayList da minha mente</h2>
                             <p class="text-lg text-gray-600 mb-8">Brilha sem ofuscar as outras</p>
                             <div class="space-y-4" id="song-list">
-                                </div>
+                            </div>
                         </div>
                         <div class="flex justify-center md:justify-end">
                             <div class="relative w-72 h-[22rem] md:w-80 md:h-[26rem] rounded-[2.5rem] bg-gradient-to-tr from-blue-300 via-pink-300 to-purple-300 p-2 shadow-2xl flex flex-col">
@@ -178,7 +178,7 @@
         </section>
     </main>
 
-    <footer id="Me encontra" class="bg-white border-t border-blue-50 mt-20 pt-24 pb-12 px-6 relative z-10 section-observe">
+    <footer id="Me Encontra aqui" class="bg-white border-t border-blue-50 mt-20 pt-24 pb-12 px-6 relative z-10 section-observe">
         <div class="max-w-4xl mx-auto text-center mb-16">
             <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-12">Me encontra</h2>
             <div class="flex flex-wrap justify-center gap-6">
@@ -246,7 +246,6 @@
 
         function animateGallery() {
             const radius = window.innerWidth < 768 ? 180 : 380;
-            // Estado 1: Espalhado
             imageElements.forEach(img => {
                 const x = (Math.random() - 0.5) * window.innerWidth * 0.7;
                 const y = (Math.random() - 0.5) * window.innerHeight * 0.7;
@@ -254,7 +253,6 @@
                 img.style.opacity = '1';
             });
 
-            // Estado 2: Círculo (após delay)
             setTimeout(() => {
                 galleryScene.style.transition = 'transform 1.5s ease-in-out';
                 imageElements.forEach((img, i) => {
@@ -274,27 +272,28 @@
         galleryObserver.observe(document.getElementById('galeria'));
 
         // Música Lógica
-        const songs = [
-            { title: "Ivonny bonita", artist: "Karol G", cover: "https://xatimg.com/image/ic4HzvYBwfHy.jpg", src: "ivonny.mp3" },
-            { title: "ÁNGEL", artist: "Grupo Frontera ft. Romeo Santos", cover: "https://xatimg.com/image/lr8tK8nMwNXT.jpg", src: "angel.mp3" },
-            { title: "Eres La Unica", artist: "Nino Segarra", cover: "https://xatimg.com/image/H9jV3steuUYu.jpg", src: "unica.mp3" }
-        ];
+        const playlist = [
+            { name: "Abraham-Mateo - BAI LALA", url: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
+            { name: "Alex Warren - Ordinary", url: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
+            { name: "Eminem - You dont know", url: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
+            { name: "The Sound of Silence – Rising to the Night", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
+            { name: "Desireless - Voyage Voyage", url: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
+        ]; 
 
         let currentSongIndex = 0;
         let isPlaying = false;
         const audio = new Audio();
         
         const songListContainer = document.getElementById('song-list');
-        songs.forEach((song, i) => {
+        playlist.forEach((song, i) => {
             const div = document.createElement('div');
             div.className = `song-item flex items-center gap-4 p-3 rounded-2xl hover:bg-white/50 transition-colors cursor-pointer group ${i === 0 ? 'bg-white/40' : ''}`;
             div.innerHTML = `
-                <div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0">
-                    <img src="${song.cover}" class="w-full h-full object-cover">
+                <div class="relative w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 bg-gray-200 flex items-center justify-center">
+                    <i data-lucide="music" class="text-gray-400"></i>
                 </div>
-                <div>
-                    <h4 class="font-bold text-gray-900">${song.title}</h4>
-                    <p class="text-sm text-gray-500">${song.artist}</p>
+                <div class="w-full overflow-hidden">
+                    <h4 class="font-bold text-gray-900 truncate">${song.name}</h4>
                 </div>
                 <div class="ml-auto playing-indicator ${i === 0 ? '' : 'hidden'}">
                     <i data-lucide="play" class="w-5 h-5 text-pink-400"></i>
@@ -305,9 +304,8 @@
         });
 
         function updateUI() {
-            const song = songs[currentSongIndex];
-            document.getElementById('now-playing-title').textContent = song.title;
-            document.getElementById('vinyl-spin').style.backgroundImage = `url(${song.cover})`;
+            const song = playlist[currentSongIndex];
+            document.getElementById('now-playing-title').textContent = song.name;
             document.getElementById('vinyl-spin').style.animationPlayState = isPlaying ? 'running' : 'paused';
             document.getElementById('btn-play-pause').innerHTML = isPlaying ? '<i data-lucide="pause"></i>' : '<i data-lucide="play" class="ml-1"></i>';
             lucide.createIcons();
@@ -315,18 +313,32 @@
 
         function playSong(index) {
             if(currentSongIndex === index && isPlaying) {
-                audio.pause(); isPlaying = false;
+                audio.pause(); 
+                isPlaying = false;
             } else {
-                currentSongIndex = index;
-                audio.src = songs[index].src;
-                audio.play(); isPlaying = true;
+                if(currentSongIndex !== index || audio.src === "") {
+                   currentSongIndex = index;
+                   audio.src = playlist[index].url;
+                }
+                audio.play().catch(e => console.log("Autoplay bloqueado pelo navegador"));
+                isPlaying = true;
             }
             updateUI();
         }
 
+        // Tocar próxima automaticamente quando acabar
+        audio.onended = () => {
+            playSong((currentSongIndex + 1) % playlist.length);
+        };
+
+        function handleVerPerfil() {
+            if(!isPlaying) playSong(currentSongIndex);
+            scrollToNextSection();
+        }
+
         document.getElementById('btn-play-pause').onclick = () => playSong(currentSongIndex);
-        document.getElementById('btn-next').onclick = () => playSong((currentSongIndex + 1) % songs.length);
-        document.getElementById('btn-prev').onclick = () => playSong((currentSongIndex - 1 + songs.length) % songs.length);
+        document.getElementById('btn-next').onclick = () => playSong((currentSongIndex + 1) % playlist.length);
+        document.getElementById('btn-prev').onclick = () => playSong((currentSongIndex - 1 + playlist.length) % playlist.length);
 
         // Status Online
         async function updateStatus() {
