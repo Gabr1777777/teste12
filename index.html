@@ -426,7 +426,8 @@
 
         function handleVerPerfil() {
             if(!isPlaying) playSong(currentSongIndex);
-            scrollToNextSection();
+            // Comando rigoroso para rolar até a seção do perfil
+            document.getElementById('inicio').scrollIntoView({ behavior: 'smooth' });
         }
 
         updateUI();
