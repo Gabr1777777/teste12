@@ -66,7 +66,7 @@
         <a href="#inicio" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="inicio" aria-label="Ir a Inicio"></a>
         <a href="#galeria" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="galeria" aria-label="Ir a Galería"></a>
         <a href="#musica" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="musica" aria-label="Ir a Música"></a>
-        <a href="#encuentrame" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="encuentrame" aria-label="Ir a Encuéntrame"></a>
+        <a href="#Me Encontra aqui" class="nav-dot w-3 h-3 rounded-full bg-gray-300 border border-gray-400 hover:bg-pink-200 shadow-md" data-target="Me Encontra aqui" aria-label="Ir a Encuéntrame"></a>
     </nav>
 
     <div class="fixed inset-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
@@ -84,7 +84,7 @@
                 <a href="#inicio" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Perfil</a>
                 <a href="#galeria" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Galería</a>
                 <a href="#musica" class="text-gray-600 hover:text-blue-900 transition-colors font-semibold">Música</a>
-                <a href="#encuentrame" class="bg-blue-400 hover:bg-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-md transition-all transform hover:-translate-y-0.5">Encuéntrame</a>
+                <a href="#Me Encontra aqui" class="bg-blue-400 hover:bg-blue-500 text-white px-6 py-2 rounded-full font-bold shadow-md transition-all transform hover:-translate-y-0.5">Encuéntrame</a>
             </nav>
             <button class="md:hidden text-gray-800 p-2" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
         </div>
@@ -93,7 +93,7 @@
                 <a href="#inicio" class="text-gray-600 font-semibold mobile-link">Perfil</a>
                 <a href="#galeria" class="text-gray-600 font-semibold mobile-link">Galería</a>
                 <a href="#musica" class="text-gray-600 font-semibold mobile-link">Música</a>
-                <a href="#encuentrame" class="bg-pink-400 text-white px-6 py-2 rounded-full font-bold shadow-md inline-block mobile-link">Encuéntrame</a>
+                <a href="#Me Encontra aqui" class="bg-pink-400 text-white px-6 py-2 rounded-full font-bold shadow-md inline-block mobile-link">Encuéntrame</a>
             </div>
         </div>
     </header>
@@ -343,7 +343,7 @@
         setInterval(updateStatus, 60000);
 
         // Scroll Sections
-        const sectionIds = ['intro', 'inicio', 'galeria', 'musica', 'encuentrame'];
+        const sectionIds = ['intro', 'inicio', 'galeria', 'musica', 'Me Encontra aqui'];
         window.scrollToNextSection = () => {
             const current = sectionIds.findIndex(id => window.location.hash.includes(id)) || 0;
             if (current < sectionIds.length - 1) {
